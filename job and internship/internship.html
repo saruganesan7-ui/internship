@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job & Internship Aggregator</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background-color: #007bff;
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 28px;
+  }
+  header p {
+    margin: 5px 0 0;
+    font-size: 15px;
+  }
+  .search-container {
+    text-align: center;
+    margin: 20px;
+  }
+  input[type="text"] {
+    width: 60%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  .jobs {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .job-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+  }
+  .job-card:hover {
+    transform: translateY(-5px);
+  }
+  .job-card h3 {
+    color: #007bff;
+    margin-top: 0;
+  }
+  .job-card p {
+    margin: 6px 0;
+  }
+  .apply {
+    margin-top: 10px;
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+  }
+  footer {
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Job & Internship Aggregator</h1>
+  <p>A website scraping multiple job portals and showing student-friendly opportunities in one place</p>
+</header>
+
+<div class="search-container">
+  <input type="text" id="search" placeholder="Search by job title, company or location...">
+  <button onclick="searchJobs()">Search</button>
+</div>
+
+<div class="jobs" id="jobList">
+  <!-- Jobs will appear here -->
+</div>
+
+<footer>
+  <p>© 2025 Job & Internship Aggregator | Designed by Team Innovators</p>
+</footer>
+
+<script>
+  const jobs = [
+    {title:"Frontend Developer Intern", company:"ABC Tech", location:"Remote", type:"Internship"},
+    {title:"Data Analyst Internship", company:"XYZ Analytics", location:"Bengaluru", type:"Internship"},
+    {title:"Machine Learning Intern", company:"Intel AI", location:"Chennai", type:"Internship"},
+    {title:"Full Stack Developer", company:"Techify Pvt Ltd", location:"Hyderabad", type:"Job"},
+    {title:"Graphic Designer Intern", company:"Creato Studio", location:"Remote", type:"Internship"},
+    {title:"Software Engineer", company:"CodeCraft", location:"Mumbai", type:"Job"},
+    {title:"Digital Marketing Intern", company:"BrightMedia", location:"Delhi", type:"Internship"},
+    {title:"Backend Developer", company:"Innovate Labs", location:"Bengaluru", type:"Job"},
+    {title:"AI Research Intern", company:"DeepThink", location:"Remote", type:"Internship"},
+    {title:"UI/UX Designer", company:"PixelWorks", location:"Chennai", type:"Job"},
+    {title:"DevOps Engineer", company:"CloudLink", location:"Pune", type:"Job"},
+    {title:"Mobile App Developer Intern", company:"Appify", location:"Remote", type:"Internship"},
+    {title:"Cybersecurity Analyst", company:"SecureTech", location:"Hyderabad", type:"Job"},
+    {title:"Game Developer Intern", company:"FunWorks", location:"Mumbai", type:"Internship"},
+    {title:"Database Administrator", company:"DataVault", location:"Noida", type:"Job"},
+    {title:"Content Writer Intern", company:"WordWave", location:"Remote", type:"Internship"},
+    {title:"Blockchain Developer", company:"CryptoCore", location:"Bengaluru", type:"Job"},
+    {title:"Web Designer Intern", company:"Designly", location:"Pune", type:"Internship"},
+    {title:"IT Support Engineer", company:"HelpDesk360", location:"Delhi", type:"Job"},
+    {title:"Cloud Computing Intern", company:"SkyNet Cloud", location:"Chennai", type:"Internship"},
+    {title:"AI Software Engineer", company:"DeepMind India", location:"Hyderabad", type:"Job"},
+    {title:"SEO Marketing Intern", company:"WebBoost", location:"Kolkata", type:"Internship"},
+    {title:"Testing Engineer", company:"QualityWorks", location:"Bengaluru", type:"Job"},
+    {title:"Data Science Intern", company:"SmartData", location:"Remote", type:"Internship"},
+    {title:"Network Administrator", company:"NetPro", location:"Delhi", type:"Job"}
+  ];
+
+  function displayJobs(list) {
+    const container = document.getElementById("jobList");
+    container.innerHTML = "";
+    list.forEach(job => {
+      const card = document.createElement("div");
+      card.className = "job-card";
+      card.innerHTML = `
+        <h3>${job.title}</h3>
+        <p><b>Company:</b> ${job.company}</p>
+        <p><b>Location:</b> ${job.location}</p>
+        <p><b>Type:</b> ${job.type}</p>
+        <a href="#" class="apply">Apply Now</a>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function searchJobs() {
+    const query = document.getElementById("search").value.toLowerCase();
+    const filtered = jobs.filter(job =>
+      job.title.toLowerCase().includes(query) ||
+      job.company.toLowerCase().includes(query) ||
+      job.location.toLowerCase().includes(query)
+    );
+    displayJobs(filtered);
+  }
+
+  // Show all jobs initially
+  displayJobs(jobs);
+</script>
+
+</body>
+</html>
